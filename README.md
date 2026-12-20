@@ -142,3 +142,7 @@ The Docker image excludes credentials. Local host ADC is not automatically avail
 ## Scope and privacy
 
 This is a portfolio prototype. It cannot look up customer accounts, process refunds or create tickets. A generated answer can be wrong. Review replies before acting on them. The shared key is intended for trusted testers. Before a public deployment, add per-user authentication, rate limits and cost controls, HTTPS, retention controls, abuse monitoring and human escalation. Avoid logging request bodies. Review the data policies of your speech and model providers before sending any real customer data.
+
+## Community and license
+
+[How to contribute](CONTRIBUTING.md) · [Report a security concern](SECURITY.md) · [MIT license](LICENSE)
