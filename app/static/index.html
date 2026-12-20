@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Support playground</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/ui.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 20l1-5a9 8 0 1 1 4 4zM8 10h8m-8 4h5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="docs" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></symbol>
+<symbol id="copyicon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+</svg>
+<header><nav><b><span class="logo"><svg><use href="#wave"/></svg></span>Relay</b>
+<span class="mode" id="mode">Connecting</span>
+<a href="/docs" target="_blank" rel="noopener"><svg><use href="#docs"/></svg>API docs ↗</a></nav></header>
+<main>
+<div class="title"><div><small>CUSTOMER SUPPORT API</small>
+<h1>Support playground</h1></div><button id="reset" class="plain">↺ &nbsp; Reset</button></div>
+<p class="intro">Try a customer message and see how sentiment shapes the reply.</p>
+<label id="access" hidden>Support API key <input type="password" placeholder="X-API-Key" autocomplete="off" id="key"></label>
+<div class="grid">
+<section>
+<h2><span>01</span> Customer request</h2>
+<div class="tabs">
+<button id="text" aria-pressed="true"><svg><use href="#chat"/></svg>Text</button>
+<button id="voice" aria-pressed="false"><svg><use href="#mic"/></svg>Voice</button>
+</div>
+<div id="voiceTools" hidden>
+<button id="record"><svg><use href="#mic"/></svg><span id="recordLabel">Start recording</span></button>
+<label id="upload" hidden>or upload a WAV <input type="file" accept=".wav,audio/wav" id="file"></label>
+<p id="voiceHelp"></p>
+<audio controls id="preview" hidden></audio>
+</div>
+<div id="typed">
+<div class="editor">
+<textarea id="message" aria-label="Customer message" placeholder="Type a customer message…" maxlength="2000">I was charged twice for my order. This is really frustrating!</textarea>
+<span id="count"></span></div>
+<div class="examples"><span>Try an example</span>
+<button data-example="I was charged twice for my order. This is really frustrating!">Billing</button>
+<button data-example="How can I track my order?">Delivery</button>
+<button data-example="Thanks for the quick help! The service was excellent.">Feedback</button></div>
+<label class="speak"><input type="checkbox" id="speak" checked> Include voice playback</label>
+</div>
+<button id="send" disabled><span id="sendLabel">Generate reply</span><svg><use href="#arrow"/></svg></button>
+<p id="error" role="alert" hidden></p>
+</section>
+<section class="output">
+<h2><span>02</span> Support response <em id="latency"></em></h2>
+<div id="empty">
+<div class="bars" aria-hidden="true"></div>
+<strong id="emptyTitle">Ready to respond</strong>
+<p id="emptyText">Your reply and sentiment analysis will appear here.</p>
+</div>
+<div id="result" hidden aria-live="polite">
+<div class="metrics"><div><small>SENTIMENT</small><b id="sentiment"></b></div><div><small>REPLY STYLE</small><b id="style"></b></div></div>
+<details><summary>Customer transcript</summary><p id="transcript"></p></details>
+<div id="reply"></div>
+<div class="actions"><button id="play"><svg><use href="#wave"/></svg><span id="playLabel">Play reply</span></button>
+<button id="copy"><svg><use href="#copyicon"/></svg>Copy</button></div>
+<audio hidden id="audio" controls></audio>
+<p id="warning" role="status"></p>
+<div class="stamp" id="stamp"></div>
+</div>
+</section>
+</div>
+<footer><p id="info"></p><p>Use sample data. Leave out passwords and payment details.</p></footer>
+</main></body></html>
